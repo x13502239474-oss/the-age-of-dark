@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --obsidian: #070606;
+    --void: #0d0b0a;
+    --stone: #161311;
+    --ash: #8f867c;
+    --parchment: #d8cdb8;
+    --gold: #b89356;
+    --gold-pale: #dfc088;
+    --rust: #6b3222;
+    --ember: #d95a1e;
+    --abyss: #65418c;
+    --irithyll: #6aa7c7;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--obsidian);
+    color: var(--parchment);
+    font-family: "Noto Serif SC", "Cormorant Garamond", Georgia, serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0807;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #4b3922, #7a5c32, #3a2a18);
+  }
+}
+
+.font-display {
+  font-family: "Cinzel Decorative", "Cinzel", "Noto Serif SC", serif;
+}
+
+.font-cinzel {
+  font-family: "Cinzel", "Noto Serif SC", serif;
+}
+
+.font-serif-cn {
+  font-family: "Noto Serif SC", "Cormorant Garamond", Georgia, serif;
+}
+
+/* Gothic ornate frame */
+.gothic-frame {
+  position: relative;
+  border: 1px solid rgba(184, 147, 86, 0.28);
+  background: linear-gradient(180deg, rgba(16, 13, 11, 0.88), rgba(9, 8, 7, 0.94));
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.75), 0 18px 45px rgba(0, 0, 0, 0.65);
+}
+
+.gothic-frame::before,
+.gothic-frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(184, 147, 86, 0.12);
+  pointer-events: none;
+}
+
+.gothic-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(184, 147, 86, 0.25) 20%,
+    rgba(223, 192, 136, 0.65) 50%,
+    rgba(184, 147, 86, 0.25) 80%,
+    transparent 100%
+  );
+}
+
+.parchment-panel {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(184, 147, 86, 0.08), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(107, 50, 34, 0.09), transparent 55%),
+    linear-gradient(180deg, rgba(22, 18, 14, 0.95), rgba(11, 9, 8, 0.98));
+  border: 1px solid rgba(184, 147, 86, 0.3);
+}
+
+.vignette-overlay {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 32%,
+    rgba(7, 6, 6, 0.55) 75%,
+    rgba(5, 4, 4, 0.94) 100%
+  );
+}
+
+@keyframes slow-drift {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-0.8%, -0.5%, 0);
+  }
+}
+
+@keyframes ember-flicker {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  70% {
+    opacity: 0.85;
+    transform: scale(0.97);
+  }
+}
+
+.animate-slow-drift {
+  animation: slow-drift 28s ease-in-out infinite;
+}
+
+.animate-ember-flicker {
+  animation: ember-flicker 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-drift,
+  .animate-ember-flicker {
+    animation: none !important;
+  }
+}
+
+body.reduced-motion .animate-slow-drift,
+body.reduced-motion .animate-ember-flicker {
+  animation: none !important;
+}
